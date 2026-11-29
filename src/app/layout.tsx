@@ -6,7 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./recruiter.css";
+import "./notebook.css";
 import { PortfolioMotion } from "@/components/ui/PortfolioMotion";
+
+const instrument = localFont({ src: "./fonts/instrument-serif.ttf", variable: "--font-instrument", display: "swap" });
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -55,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -1,3 +1,4 @@
+import { AIExplorer } from "@/components/ui/AIExplorer";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -9,8 +10,8 @@ const featuredSlugs = ["ml-training-inspector", "skina", "seatledger"];
 export function FeaturedProjects() {
   const find = (slug: string) => projects.find(project => project.slug === slug)!;
   return <section id="projects" className="r-section"><Container>
-    <div className="r-section-heading"><div><p className="r-eyebrow">Selected work</p><h2>AI tools. Measured behavior.<br />Reliable systems.</h2></div><p>Three starting points into my work. Each case study explains my contribution, the evidence and its limits.</p></div>
-    <div className="r-project-grid">{featuredSlugs.map(slug => <ProjectCard key={slug} project={find(slug)} />)}</div>
+    <div className="r-section-heading"><h2>Selected engineering studies</h2></div>
+    <div className="notebook-studies">{featuredSlugs.map(slug => <ProjectCard key={slug} project={find(slug)} />)}</div>
     <details className="r-more-heading"><summary className="min-h-11 cursor-pointer">All projects</summary>
       <ul className="r-project-index">
         {projects.filter(project => !featuredSlugs.includes(project.slug)).map(project => (
@@ -20,5 +21,6 @@ export function FeaturedProjects() {
         ))}
       </ul>
     </details>
+    <details className="r-hero-explorer"><summary>Explore my AI &amp; ML work</summary><AIExplorer /></details>
   </Container></section>;
 }
